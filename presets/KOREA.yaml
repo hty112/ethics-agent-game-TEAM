@@ -1,7 +1,7 @@
 meta:
   culture_code: KOREA
   team: team-04
-  version: "0.2.0"
+  version: "0.1.0"
   draft_mode: "ai-assisted-review"
 
 weights:
@@ -19,51 +19,26 @@ sources:
     url: "https://www.worldvaluessurvey.org/AJOnline.jsp?WAVE=7"
     evidence: "한국 2018년 조사, 응답자 1245명, 가족 중요도 99.7%"
 
-  - title: "국민 삶의 질 2025 보고서"
-    url: "https://mods.go.kr/board.es?act=view&bid=12316&list_no=443854&mid=a90106000000"
-    evidence: "주관적 웰빙 및 정서 관련 지표 참고"
+  - title: "2025년 한국인의 의식·가치관 조사"
+    url: "https://www.mcst.go.kr/site/s_notice/press/pressView.jsp?pMenuCD=0302000000&pSeq=22167"
 
-  - title: "2023년 가족실태조사"
-    url: "https://www.mogef.go.kr/nw/enw/nw_enw_s001d.do?bbtSn=711884&mid=mda700"
-    evidence: "가족이 서로 돕고 의지한다는 응답 81.9%"
-
-  - title: "2024년 개인정보보호 및 활용조사"
-    url: "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&nttId=11101"
-    evidence: "성인의 AI 개인정보 위험 인식 76.1%, 개인정보 처리 현황 공개 중요성 인식 72.1%"
-
-  - title: "Lee, Sul and Kim (2018), Social observation increases deontological judgments in moral dilemmas"
-    url: "https://pure.korea.ac.kr/en/publications/social-observation-increases-deontological-judgments-in-moral-dil/"
-    evidence: "사회적 관찰과 평판에 대한 고려가 도덕적 판단에 미치는 영향"
-
-  - title: "2022년 한국인의 의식 및 가치관 조사"
-    url: "https://www.mcst.go.kr/site/s_policy/dept/deptView.jsp?pDataCD=0406000000&pSeq=1889"
-    evidence: "개인의 자유와 사회적 질서에 관한 가치관 참고"
+  - title: "2025년 사회조사 결과"
+    url: "https://www.kostat.go.kr/board.es?act=view&bid=219&list_no=439196&mid=a10301060100"
 
 rationale: >-
-  감정(Emotion)은 Hofstede의 욕구 충족 지수 29점,
-  국민 삶의 질 정서 지표 및 AI 개인정보 위험 인식
-  조사 결과를 참고하여 공감, 불안감, 심리적 안정성을
-  반영하는 0.20으로 설정하였다.
-  사회(Social)는 개인주의 지수 18점과 권력 거리 지수 60점,
-  WVS 가족 중요도 99.7%, 가족실태조사의 상호 의존
-  응답 81.9%를 참고하여 공동체와 인간관계 및
-  사회적 신뢰에 가장 높은 0.35를 부여하였다.
-  도덕(Moral)은 불확실성 회피 지수 85점,
-  AI 개인정보 처리 현황 공개 중요성 인식 72.1%,
-  Lee et al.(2018)의 사회적 관찰과 도덕적 판단에 관한
-  연구를 참고하여 규칙 준수, 공정성 및 절차적 정당성을
-  반영하는 0.30으로 설정하였다.
-  정체성(Identity)은 개인의 자유와 사회적 질서에 대한
-  국내 가치관 조사 결과를 참고하여 개인의 신념,
-  자율성 및 자기결정권을 반영하되 이번 실험의
-  사회적, 도덕적 영향 분석 목적을 고려하여 0.15로 설정하였다.
-  해당 가중치는 조사자료에서 직접 산출한 통계적 수치가
-  아니라 국내외 연구 결과와 팀원 조사자료를 참고하여
-  설계한 실험적 가중치이며 AI 보조 검토를 거쳤다.
+  개인주의 지수와 가족 중요도 조사 결과를 참고하여
+  사회 가중치를 0.35로 설정하는 안을 제안한다.
+  높은 불확실성 회피 지수를 참고하여 도덕 가중치를
+  0.30으로 설정한다.
+  감정 표현과 공감 능력의 차이를 고려하여
+  감정 가중치를 0.20으로 설정한다.
+  정체성은 직접적인 조사 근거의 한계를 고려하여
+  0.15로 설정한다.
+  해당 수치는 통계에서 직접 산출한 값이 아닌
+  AI 보조 검토안이며 팀원 검토를 거쳐 확정한다.
 
 limits:
-  - "국가 단위 문화 지표를 모든 한국인의 가치관으로 일반화할 수 없다."
-  - "조사 시점이 서로 달라 최근의 사회적 가치관 변화를 충분히 반영하지 못할 수 있다."
-  - "세대, 직업, 지역 및 개인별 가치관 차이가 존재한다."
-  - "문화 지표를 윤리적 가중치로 변환하는 과정에서 주관적 해석이 개입될 수 있다."
-  - "개인정보 보호 관련 조사자료의 비중이 높아 다른 윤리적 가치에 대한 근거가 상대적으로 부족할 수 있다."
+  - "한국인 전체의 윤리적 가치관으로 일반화할 수 없다."
+  - "2018년 WVS 조사와 현재 가치관 사이에 차이가 있을 수 있다."
+  - "세대, 지역, 직업에 따른 개인별 차이를 반영하기 어렵다."
+  - "문화 지표를 윤리적 가중치로 변환하는 과정에 주관적 판단이 포함된다."
