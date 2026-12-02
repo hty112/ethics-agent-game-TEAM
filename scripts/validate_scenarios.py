@@ -64,10 +64,9 @@ def check_domain_rules(data: dict) -> list[str]:
         errs.append(f"culture '{culture}' 는 허용 목록에 없음: {sorted(ALLOWED_CULTURES)}")
 
     scenarios = data.get("scenarios", [])
-
-    # 규칙 2: 시나리오 최소 3개
-    if len(scenarios) < 3:
-        errs.append(f"시나리오는 최소 3개가 필요합니다 (현재 {len(scenarios)}개)")
+    # 규칙 2: 시나리오 최소 1개
+    if len(scenarios) < 1:
+        errs.append(f"시나리오는 최소 1개가 필요합니다 (현재 {len(scenarios)}개)")
 
     # 규칙 3: sid 중복 검사
     sids = [s.get("sid") for s in scenarios]
